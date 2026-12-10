@@ -1,0 +1,127 @@
+{
+ "partners_RAD51.json": {
+  "url": "https://string-db.org/api/json/interaction_partners",
+  "saved": "2026-12-10T20:54:21+08:00",
+  "note": "partners of RAD51, score >= 0.7"
+ },
+ "uniprot_RAD51AP1.json": {
+  "url": "https://rest.uniprot.org/uniprotkb/search",
+  "saved": "2026-12-10T20:54:21+08:00",
+  "note": "reviewed RAD51AP1 in 8 species"
+ },
+ "uniprot_RPA1.json": {
+  "url": "https://rest.uniprot.org/uniprotkb/search",
+  "saved": "2026-12-10T20:54:21+08:00",
+  "note": "reviewed RPA1 in 8 species"
+ },
+ "uniprot_BARD1.json": {
+  "url": "https://rest.uniprot.org/uniprotkb/search",
+  "saved": "2026-12-10T20:54:21+08:00",
+  "note": "reviewed BARD1 in 8 species"
+ },
+ "uniprot_TP53.json": {
+  "url": "https://rest.uniprot.org/uniprotkb/search",
+  "saved": "2026-12-10T20:54:21+08:00",
+  "note": "reviewed TP53 in 8 species"
+ },
+ "uniprot_RAD52.json": {
+  "url": "https://rest.uniprot.org/uniprotkb/search",
+  "saved": "2026-12-10T20:54:21+08:00",
+  "note": "reviewed RAD52 in 8 species"
+ },
+ "uniprot_H2AX.json": {
+  "url": "https://rest.uniprot.org/uniprotkb/search",
+  "saved": "2026-12-10T20:54:21+08:00",
+  "note": "reviewed H2AX in 8 species"
+ },
+ "uniprot_XRCC3.json": {
+  "url": "https://rest.uniprot.org/uniprotkb/search",
+  "saved": "2026-12-10T20:54:21+08:00",
+  "note": "reviewed XRCC3 in 8 species"
+ },
+ "uniprot_RAD54B.json": {
+  "url": "https://rest.uniprot.org/uniprotkb/search",
+  "saved": "2026-12-10T20:54:21+08:00",
+  "note": "reviewed RAD54B in 8 species"
+ },
+ "uniprot_EXO1.json": {
+  "url": "https://rest.uniprot.org/uniprotkb/search",
+  "saved": "2026-12-10T20:54:21+08:00",
+  "note": "reviewed EXO1 in 8 species"
+ },
+ "uniprot_PCNA.json": {
+  "url": "https://rest.uniprot.org/uniprotkb/search",
+  "saved": "2026-12-10T20:54:21+08:00",
+  "note": "reviewed PCNA in 8 species"
+ },
+ "uniprot_CHEK1.json": {
+  "url": "https://rest.uniprot.org/uniprotkb/search",
+  "saved": "2026-12-10T20:54:21+08:00",
+  "note": "reviewed CHEK1 in 8 species"
+ },
+ "uniprot_BABAM2.json": {
+  "url": "https://rest.uniprot.org/uniprotkb/search",
+  "saved": "2026-12-10T20:54:21+08:00",
+  "note": "reviewed BABAM2 in 8 species"
+ },
+ "uniprot_BRCC3.json": {
+  "url": "https://rest.uniprot.org/uniprotkb/search",
+  "saved": "2026-12-10T20:54:21+08:00",
+  "note": "reviewed BRCC3 in 8 species"
+ },
+ "uniprot_MND1.json": {
+  "url": "https://rest.uniprot.org/uniprotkb/search",
+  "saved": "2026-12-10T20:54:21+08:00",
+  "note": "reviewed MND1 in 8 species"
+ },
+ "uniprot_UBE2I.json": {
+  "url": "https://rest.uniprot.org/uniprotkb/search",
+  "saved": "2026-12-10T20:54:21+08:00",
+  "note": "reviewed UBE2I in 8 species"
+ },
+ "uniprot_MRE11.json": {
+  "url": "https://rest.uniprot.org/uniprotkb/search",
+  "saved": "2026-12-10T20:54:21+08:00",
+  "note": "reviewed MRE11 in 8 species"
+ },
+ "uniprot_MUS81.json": {
+  "url": "https://rest.uniprot.org/uniprotkb/search",
+  "saved": "2026-12-10T20:54:21+08:00",
+  "note": "reviewed MUS81 in 8 species"
+ },
+ "uniprot_SUMO1.json": {
+  "url": "https://rest.uniprot.org/uniprotkb/search",
+  "saved": "2026-12-10T20:54:21+08:00",
+  "note": "reviewed SUMO1 in 8 species"
+ },
+ "uniprot_MAD2L2.json": {
+  "url": "https://rest.uniprot.org/uniprotkb/search",
+  "saved": "2026-12-10T20:54:21+08:00",
+  "note": "reviewed MAD2L2 in 8 species"
+ },
+ "uniprot_FEN1.json": {
+  "url": "https://rest.uniprot.org/uniprotkb/search",
+  "saved": "2026-12-10T20:54:21+08:00",
+  "note": "reviewed FEN1 in 8 species"
+ },
+ "uniprot_RAD51.json": {
+  "url": "https://rest.uniprot.org/uniprotkb/search",
+  "saved": "2026-12-10T20:54:21+08:00",
+  "note": "reviewed RAD51 in 8 species"
+ },
+ "network_RAD51.json": {
+  "url": "https://string-db.org/api/json/network",
+  "saved": "2026-12-10T20:54:21+08:00",
+  "note": "interactions among the 21 proteins"
+ },
+ "proteins_RAD51.json": {
+  "url": "Task 1.2 selection rule",
+  "saved": "2026-12-10T20:54:21+08:00",
+  "note": "21 proteins and what was skipped"
+ },
+ "conservation_RAD51.json": {
+  "url": "computed from the UniProt families",
+  "saved": "2026-12-10T20:54:21+08:00",
+  "note": "alignments, per-column conservation, family scores"
+ }
+}

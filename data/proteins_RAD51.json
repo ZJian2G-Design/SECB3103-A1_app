@@ -1,0 +1,401 @@
+{
+ "seed": "RAD51",
+ "selected": [
+  {
+   "gene": "RAD51",
+   "rank": 0,
+   "string_score": 1.0,
+   "species_count": 5,
+   "human_length": 339,
+   "species": [
+    "human",
+    "mouse",
+    "bovine",
+    "chicken",
+    "fruit fly"
+   ],
+   "is_seed": true
+  },
+  {
+   "gene": "RAD51AP1",
+   "rank": 2,
+   "string_score": 0.999,
+   "species_count": 3,
+   "human_length": 352,
+   "species": [
+    "human",
+    "mouse",
+    "chicken"
+   ],
+   "is_seed": false
+  },
+  {
+   "gene": "RPA1",
+   "rank": 3,
+   "string_score": 0.999,
+   "species_count": 7,
+   "human_length": 616,
+   "species": [
+    "human",
+    "mouse",
+    "rat",
+    "chicken",
+    "frog",
+    "zebrafish",
+    "fruit fly"
+   ],
+   "is_seed": false
+  },
+  {
+   "gene": "BARD1",
+   "rank": 4,
+   "string_score": 0.999,
+   "species_count": 3,
+   "human_length": 777,
+   "species": [
+    "human",
+    "mouse",
+    "rat"
+   ],
+   "is_seed": false
+  },
+  {
+   "gene": "TP53",
+   "rank": 6,
+   "string_score": 0.999,
+   "species_count": 7,
+   "human_length": 393,
+   "species": [
+    "human",
+    "mouse",
+    "rat",
+    "bovine",
+    "chicken",
+    "frog",
+    "zebrafish"
+   ],
+   "is_seed": false
+  },
+  {
+   "gene": "RAD52",
+   "rank": 8,
+   "string_score": 0.999,
+   "species_count": 3,
+   "human_length": 418,
+   "species": [
+    "human",
+    "mouse",
+    "chicken"
+   ],
+   "is_seed": false
+  },
+  {
+   "gene": "H2AX",
+   "rank": 12,
+   "string_score": 0.999,
+   "species_count": 4,
+   "human_length": 143,
+   "species": [
+    "human",
+    "mouse",
+    "frog",
+    "zebrafish"
+   ],
+   "is_seed": false
+  },
+  {
+   "gene": "XRCC3",
+   "rank": 13,
+   "string_score": 0.999,
+   "species_count": 3,
+   "human_length": 346,
+   "species": [
+    "human",
+    "mouse",
+    "bovine"
+   ],
+   "is_seed": false
+  },
+  {
+   "gene": "RAD54B",
+   "rank": 14,
+   "string_score": 0.998,
+   "species_count": 3,
+   "human_length": 910,
+   "species": [
+    "human",
+    "mouse",
+    "chicken"
+   ],
+   "is_seed": false
+  },
+  {
+   "gene": "EXO1",
+   "rank": 17,
+   "string_score": 0.997,
+   "species_count": 5,
+   "human_length": 846,
+   "species": [
+    "human",
+    "mouse",
+    "frog",
+    "zebrafish",
+    "fruit fly"
+   ],
+   "is_seed": false
+  },
+  {
+   "gene": "PCNA",
+   "rank": 19,
+   "string_score": 0.997,
+   "species_count": 8,
+   "human_length": 261,
+   "species": [
+    "human",
+    "mouse",
+    "rat",
+    "bovine",
+    "chicken",
+    "frog",
+    "zebrafish",
+    "fruit fly"
+   ],
+   "is_seed": false
+  },
+  {
+   "gene": "CHEK1",
+   "rank": 20,
+   "string_score": 0.997,
+   "species_count": 5,
+   "human_length": 476,
+   "species": [
+    "human",
+    "mouse",
+    "rat",
+    "chicken",
+    "frog"
+   ],
+   "is_seed": false
+  },
+  {
+   "gene": "BABAM2",
+   "rank": 23,
+   "string_score": 0.995,
+   "species_count": 7,
+   "human_length": 383,
+   "species": [
+    "human",
+    "mouse",
+    "rat",
+    "bovine",
+    "chicken",
+    "frog",
+    "zebrafish"
+   ],
+   "is_seed": false
+  },
+  {
+   "gene": "BRCC3",
+   "rank": 25,
+   "string_score": 0.994,
+   "species_count": 6,
+   "human_length": 316,
+   "species": [
+    "human",
+    "mouse",
+    "rat",
+    "bovine",
+    "frog",
+    "zebrafish"
+   ],
+   "is_seed": false
+  },
+  {
+   "gene": "MND1",
+   "rank": 26,
+   "string_score": 0.993,
+   "species_count": 5,
+   "human_length": 205,
+   "species": [
+    "human",
+    "mouse",
+    "bovine",
+    "frog",
+    "zebrafish"
+   ],
+   "is_seed": false
+  },
+  {
+   "gene": "UBE2I",
+   "rank": 27,
+   "string_score": 0.991,
+   "species_count": 6,
+   "human_length": 158,
+   "species": [
+    "human",
+    "mouse",
+    "rat",
+    "chicken",
+    "frog",
+    "zebrafish"
+   ],
+   "is_seed": false
+  },
+  {
+   "gene": "MRE11",
+   "rank": 30,
+   "string_score": 0.989,
+   "species_count": 5,
+   "human_length": 708,
+   "species": [
+    "human",
+    "mouse",
+    "rat",
+    "chicken",
+    "frog"
+   ],
+   "is_seed": false
+  },
+  {
+   "gene": "MUS81",
+   "rank": 31,
+   "string_score": 0.988,
+   "species_count": 4,
+   "human_length": 551,
+   "species": [
+    "human",
+    "mouse",
+    "rat",
+    "zebrafish"
+   ],
+   "is_seed": false
+  },
+  {
+   "gene": "SUMO1",
+   "rank": 33,
+   "string_score": 0.988,
+   "species_count": 6,
+   "human_length": 101,
+   "species": [
+    "human",
+    "mouse",
+    "rat",
+    "bovine",
+    "chicken",
+    "zebrafish"
+   ],
+   "is_seed": false
+  },
+  {
+   "gene": "MAD2L2",
+   "rank": 34,
+   "string_score": 0.987,
+   "species_count": 7,
+   "human_length": 211,
+   "species": [
+    "human",
+    "mouse",
+    "rat",
+    "bovine",
+    "chicken",
+    "frog",
+    "zebrafish"
+   ],
+   "is_seed": false
+  },
+  {
+   "gene": "FEN1",
+   "rank": 35,
+   "string_score": 0.987,
+   "species_count": 7,
+   "human_length": 380,
+   "species": [
+    "human",
+    "mouse",
+    "rat",
+    "bovine",
+    "chicken",
+    "zebrafish",
+    "fruit fly"
+   ],
+   "is_seed": false
+  }
+ ],
+ "skipped": [
+  {
+   "gene": "DMC1",
+   "rank": 1,
+   "reason": "only 2 species: ['human', 'mouse']"
+  },
+  {
+   "gene": "PALB2",
+   "rank": 5,
+   "reason": "only 2 species: ['human', 'mouse']"
+  },
+  {
+   "gene": "BLM",
+   "rank": 7,
+   "reason": "human 1417 aa > 1000"
+  },
+  {
+   "gene": "ATRX",
+   "rank": 9,
+   "reason": "human 2492 aa > 1000"
+  },
+  {
+   "gene": "BRCA2",
+   "rank": 10,
+   "reason": "human 3418 aa > 1000"
+  },
+  {
+   "gene": "BRCA1",
+   "rank": 11,
+   "reason": "human 1863 aa > 1000"
+  },
+  {
+   "gene": "ATM",
+   "rank": 15,
+   "reason": "human 3056 aa > 1000"
+  },
+  {
+   "gene": "RAD51C",
+   "rank": 16,
+   "reason": "only 2 species: ['human', 'mouse']"
+  },
+  {
+   "gene": "RAD50",
+   "rank": 18,
+   "reason": "human 1312 aa > 1000"
+  },
+  {
+   "gene": "RAD18",
+   "rank": 21,
+   "reason": "only 2 species: ['human', 'mouse']"
+  },
+  {
+   "gene": "FBH1",
+   "rank": 22,
+   "reason": "human 1043 aa > 1000"
+  },
+  {
+   "gene": "FANCD2",
+   "rank": 24,
+   "reason": "human 1451 aa > 1000"
+  },
+  {
+   "gene": "XRCC2",
+   "rank": 28,
+   "reason": "only 2 species: ['human', 'mouse']"
+  },
+  {
+   "gene": "TOP3A",
+   "rank": 29,
+   "reason": "only 2 species: ['human', 'mouse']"
+  },
+  {
+   "gene": "MDC1",
+   "rank": 32,
+   "reason": "human 2089 aa > 1000"
+  }
+ ]
+}

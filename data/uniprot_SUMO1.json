@@ -1,0 +1,50 @@
+[
+ {
+  "gene": "SUMO1",
+  "species": "human",
+  "accession": "P63165",
+  "entry": "",
+  "length": 101,
+  "sequence": "MSDQEAKPSTEDLGDKKEGEYIKLKVIGQDSSEIHFKVKMTTHLKKLKESYCQRQGVPMNSLRFLFEGQRIADNHTPKELGMEEEDVIEVYQEQTGGHSTV"
+ },
+ {
+  "gene": "SUMO1",
+  "species": "mouse",
+  "accession": "P63166",
+  "entry": "",
+  "length": 101,
+  "sequence": "MSDQEAKPSTEDLGDKKEGEYIKLKVIGQDSSEIHFKVKMTTHLKKLKESYCQRQGVPMNSLRFLFEGQRIADNHTPKELGMEEEDVIEVYQEQTGGHSTV"
+ },
+ {
+  "gene": "SUMO1",
+  "species": "rat",
+  "accession": "Q5I0H3",
+  "entry": "",
+  "length": 101,
+  "sequence": "MSDQEAKPSTEDLGDKKEGEYIKLKVIGQDSSEIHFKVKMTTHLKKLKESYCQRQGVPMNSLRFLFEGQRIADNHTPKELGMEEEDVIEVYQEQTGGHSTV"
+ },
+ {
+  "gene": "SUMO1",
+  "species": "bovine",
+  "accession": "Q5E9D1",
+  "entry": "",
+  "length": 101,
+  "sequence": "MSDQEAKPSTEDLGDKKEGEYIKLKVIGQDSSEIHFKVKMTTHLKKLKESYCQRQGVPMNSLRFLFEGQRIADNHTPKELGMEEEDVIEVYQEQTGGHSTV"
+ },
+ {
+  "gene": "SUMO1",
+  "species": "chicken",
+  "accession": "Q8QGH2",
+  "entry": "",
+  "length": 101,
+  "sequence": "MSDQEAKPSAEDLGDKKEGEYIKLKVIGQDSSEIHFKVKMTTHLKKLKESYCQRQGVPMNSLRFLFEGQRITDNHTPKELGMEEEDVIEVYQEQTGGHSTV"
+ },
+ {
+  "gene": "SUMO1",
+  "species": "zebrafish",
+  "accession": "Q7SZR5",
+  "entry": "",
+  "length": 100,
+  "sequence": "MSDTETKPSSDGGEKKDGEYIKLKVIGQDNSEIHFKVKMTTHLKKLKESYSQRQGVPVNSLRFLFEGQRITDNLTPKELGMEDEDVIEVYQEQTGGCRND"
+ }
+]
