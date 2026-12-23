@@ -26,6 +26,8 @@ from Bio import Entrez, SeqIO
 from Bio.SeqUtils.ProtParam import ProteinAnalysis
 from scipy.stats import spearmanr
 
+import matching as mt
+
 Entrez.email = "seahzhangjian@graduate.utm.my"
 
 STRING = "https://string-db.org/api/json/"
@@ -562,11 +564,12 @@ def get_centralities(network_graph):
 # ===========================================================================
 st.set_page_config(page_title="SECB3103 · Seah Zhang Jian", page_icon="🧬", layout="wide")
 st.title("SECB3103 · Seah Zhang Jian")
-st.caption("A24CS0297 · Lab 1 · Lab 2 · Assignment 1")
+st.caption("A24CS0297 · Lab 1 · Lab 2 · Assignment 1 · Sequence matching")
 
-tab1, tab2, tab3 = st.tabs(["Lab 1: Protein Retrieval & Analysis",
-                            "Lab 2: Pairwise Sequence Alignment",
-                            "Assignment 1: Conservation vs Centrality"])
+tab1, tab2, tab3, tab4 = st.tabs(["Lab 1: Protein Retrieval & Analysis",
+                                  "Lab 2: Pairwise Sequence Alignment",
+                                  "Assignment 1: Conservation vs Centrality",
+                                  "Sequence matching"])
 
 # ---------------------------------------------------------------------- LAB 1
 with tab1:
@@ -914,3 +917,153 @@ with tab3:
             st.markdown("### Interpretation")
             st.markdown(text)
             st.caption(f"{len(text.replace('*', '').split())} words (limit 200)")
+
+# ---------------------------------------------------------- SEQUENCE MATCHING
+@st.cache_data(show_spinner=False)
+def genome_of(accession):
+    """Download one genome from NCBI and keep it while the accession is the same."""
+    return mt.fetch_genome(accession)
+
+
+@st.cache_data(show_spinner=False)
+def load_reads(data):
+    """Parse an uploaded FASTQ once."""
+    return list(mt.read_fastq(StringIO(data.decode())))
+
+
+@st.cache_data(show_spinner=False)
+def run_match(data, genome, method, n):
+    """Match the first n reads, as they are and as their reverse complement."""
+    reads = list(mt.read_fastq(StringIO(data.decode())))[:n]
+    find = dict(naive=mt.naive, boyer_moore=mt.boyer_moore)[method]
+    return mt.match_reads(reads, genome, find)
+
+
+def counts_of(rows):
+    """How many reads matched on each strand."""
+    c = Counter(r["strand"] for r in rows)
+    return {"forward": c["forward"], "reverse": c["reverse"], "none": c["none"],
+            "matched": len(rows) - c["none"]}
+
+
+with tab4:
+    st.header("Lab: Sequence matching")
+
+    gen_tab, mat_tab, rep_tab = st.tabs(["1 · Genome", "2 · Matching", "3 · Report"])
+
+    # ---------------------------------------------------------------- genome
+    with gen_tab:
+        choice = st.selectbox("Genome", list(mt.SAMPLES), key="sm_sample")
+        custom = st.text_input("... or another NCBI accession", key="sm_custom")
+        accession = custom.strip() or mt.SAMPLES[choice]
+
+        if st.button("Fetch genome", key="sm_fetch") or st.session_state.get("sm_acc") != accession:
+            try:
+                desc, seq = genome_of(accession)
+                st.session_state["sm_acc"] = accession
+                st.session_state["sm_desc"] = desc
+                st.session_state["sm_seq"] = seq
+            except Exception as err:
+                st.error("Could not fetch " + accession + ". " + str(err))
+
+        if st.session_state.get("sm_acc") == accession and "sm_seq" in st.session_state:
+            seq = st.session_state["sm_seq"]
+            st.write("**" + st.session_state["sm_desc"] + "**")
+            c1, c2, c3 = st.columns(3)
+            c1.metric("Accession", accession)
+            c2.metric("Length (bases)", f"{len(seq):,}")
+            c3.metric("GC content", f"{mt.gc_percent(seq):.1f} %")
+
+    # -------------------------------------------------------------- matching
+    results = {}
+    n_reads = 0
+    reads = []
+    with mat_tab:
+        if "sm_seq" not in st.session_state:
+            st.info("Fetch a genome in tab 1 first.")
+        else:
+            genome = st.session_state["sm_seq"]
+            up = st.file_uploader("Reads file (FASTQ)", type=["fastq", "fq"], key="sm_reads")
+
+            if up is None:
+                st.info("Upload lambda_sim_reads.fastq to begin.")
+            else:
+                data = up.getvalue()
+                reads = load_reads(data)
+                n_reads = st.number_input("How many reads to match", 1, len(reads),
+                                          min(100, len(reads)), key="sm_n")
+                algo = st.radio("Algorithm", ["Naive", "Boyer–Moore", "Both"], key="sm_algo")
+                labels = {"Naive": "naive", "Boyer–Moore": "boyer_moore"}
+                chosen = ["Naive", "Boyer–Moore"] if algo == "Both" else [algo]
+
+                for label in chosen:
+                    results[label] = run_match(data, genome, labels[label], int(n_reads))
+
+                cols = st.columns(len(chosen))
+                for col, label in zip(cols, chosen):
+                    rows, secs = results[label]
+                    c = counts_of(rows)
+                    with col:
+                        st.subheader(label + f" — {secs:.2f} s")
+                        st.write(f"{c['matched']} of {len(rows)} reads match: "
+                                 f"{c['forward']} forward, {c['reverse']} reverse, "
+                                 f"{c['none']} no match")
+                        table = pd.DataFrame([
+                            {"read": r["name"], "strand": r["strand"],
+                             "times": len(r["offsets"]),
+                             "offsets": ", ".join(map(str, r["offsets"]))}
+                            for r in rows])
+                        st.dataframe(table, height=330, hide_index=True, width="stretch")
+
+                # one read drawn under the part of the genome it matches
+                rows = results[chosen[0]][0]
+                pick = st.selectbox("Draw one read under the genome", [r["name"] for r in rows],
+                                    key="sm_pick")
+                seq_of = {name: seq for name, seq, _ in reads[:int(n_reads)]}
+                row = next(r for r in rows if r["name"] == pick)
+
+                if row["offsets"]:
+                    pattern = seq_of[pick] if row["strand"] == "forward" else mt.revcomp(seq_of[pick])
+                    off = row["offsets"][0]
+                    flank = 12
+                    lo = max(0, off - flank)
+                    hi = min(len(genome), off + len(pattern) + flank)
+                    pad = " " * (off - lo)
+                    st.write(f"**{pick}** on the {row['strand']} strand at offset **{off}**, "
+                             f"{len(row['offsets'])} match(es)")
+                    st.code("genome  " + genome[lo:hi] + "\n"
+                            "        " + pad + "|" * len(pattern) + "\n"
+                            "read    " + pad + pattern)
+                else:
+                    st.write(f"**{pick}** does not match the genome on either strand.")
+
+    # ---------------------------------------------------------------- report
+    with rep_tab:
+        if not results:
+            st.info("Upload the reads and choose an algorithm in tab 2 first.")
+        else:
+            seq = st.session_state["sm_seq"]
+            st.write(f"**Genome:** {st.session_state['sm_desc']} "
+                     f"({st.session_state['sm_acc']}, {len(seq):,} bases, "
+                     f"GC {mt.gc_percent(seq):.1f} %)")
+            st.write(f"**Reads matched:** {n_reads} · **Algorithm(s):** {', '.join(results)}")
+
+            for label, (rows, secs) in results.items():
+                c = counts_of(rows)
+                total = len(rows)
+                st.subheader(f"{label} — {secs:.2f} s")
+                k1, k2, k3, k4 = st.columns(4)
+                k1.metric("Match", f"{c['matched']} ({100 * c['matched'] / total:.1f} %)")
+                k2.metric("No match", f"{c['none']} ({100 * c['none'] / total:.1f} %)")
+                k3.metric("Forward strand", f"{c['forward']} ({100 * c['forward'] / total:.1f} %)")
+                k4.metric("Reverse only", f"{c['reverse']} ({100 * c['reverse'] / total:.1f} %)")
+
+            label = list(results)[0]
+            rows = results[label][0]
+            table = pd.DataFrame([
+                {"read": r["name"], "strand": r["strand"],
+                 "offsets": ";".join(map(str, r["offsets"]))} for r in rows])
+            st.dataframe(table, height=300, hide_index=True, width="stretch")
+            st.download_button("Download this table as CSV",
+                               table.to_csv(index=False).encode("utf-8"),
+                               file_name="sequence_matching.csv", mime="text/csv")
